@@ -4,7 +4,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import logo from "../assets/react.svg";
 import toast from 'react-hot-toast';
 import { Navigate, useNavigate } from 'react-router-dom';
-import ClientProfile from '../components/clientProfile';
+import ClientProfile from '../components/ClientProfile';
 import Editor from '../components/Editor';
 import { initSocket } from '../socket';
 import ACTIONS from '../../Action';
