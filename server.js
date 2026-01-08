@@ -3,19 +3,34 @@ import http from "http";
 import { Server } from "socket.io";
 import ACTIONS from "./Action.js";
 import path from "path";
-
+import { fileURLToPath } from "url";
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
 
 
-app.use(express.static('dist'));
 
+// app.use(express.static('dist'));
+
+// app.use((req, res) => {
+//   res.sendFile(path.resolve("dist", "index.html"));
+// });
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, "dist")));
 app.use((req, res) => {
-  res.sendFile(path.resolve("dist", "index.html"));
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+
 });
 
+const io = new Server(server, {
+  cors: {
+    origin: "*", // or your domain later
+    methods: ["GET", "POST"]
+  }
+});
 
 
 const userSocketMap={};
