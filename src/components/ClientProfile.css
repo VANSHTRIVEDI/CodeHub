@@ -1,0 +1,15 @@
+.clients{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+  
+ 
+}
+.userName
+{
+    color: white;
+    font-size: small;
+    font-family: "Poppins", sans-serif;
+}
